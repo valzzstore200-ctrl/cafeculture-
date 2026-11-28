@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0B0C">
+<title>Kasir Warung Senja</title>
+<style>
+:root{--bk:#0B0B0C;--bk2:#131315;--card:#18181B;--line:#2B2B30;--gold:#D4AF37;--gl:#F1D77B;--txt:#F4EFE2;--muted:#908B7D;--danger:#FF8A75;--gg:linear-gradient(135deg,#F6E08C,#D4AF37 50%,#A8842A);--ui:ui-rounded,"SF Pro Rounded","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--ui);background:var(--bk);color:var(--txt);min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer;border:0;color:inherit;background:none}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lg{width:58px;height:58px;display:block;flex:none}
+.hero{background:radial-gradient(circle at 92% 0,rgba(212,175,55,.3),transparent 50%),linear-gradient(180deg,#000,#101012);padding:22px 18px 74px;border-radius:0 0 34px 34px;border-bottom:1px solid rgba(212,175,55,.5)}
+.hero .in{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand h1{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:.6px;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.badge{border:1px solid rgba(212,175,55,.55);color:var(--gl);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;white-space:nowrap}
+.app{max-width:1100px;margin:-46px auto 0;padding:0 16px 110px}
+.search{display:flex;align-items:center;gap:10px;background:var(--bk2);color:var(--gold);border:1px solid rgba(212,175,55,.4);border-radius:18px;padding:0 16px;box-shadow:0 12px 30px rgba(0,0,0,.6);margin-bottom:14px}
+.search input{flex:1;border:0;outline:0;padding:15px 0;font-size:15px;background:none;color:var(--txt);min-width:0}
+.search input::placeholder{color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
+.tab{display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:14px;font-weight:600;white-space:nowrap;transition:.2s}
+.tab.on{background:var(--gg);color:#0B0B0C;border-color:transparent}
+.layout{display:grid;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;text-align:left;position:relative;transition:transform .15s,border-color .2s}
+.item:active{transform:scale(.95);border-r-color:var(--gold)}
+.emo{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:10px;background:#000;box-shadow:0 0 0 1.5px var(--gold),0 0 0 5px rgba(212,175,55,.12)}
+.item b{display:block;font-size:15px;font-weight:600;margin-bottom:8px}
+.pw{display:flex;justify-content:space-between;align-items:center}
+.pw span{color:var(--gl);font-family:var(--serif);font-weight:700;font-size:15px}
+.pw i{width:28px;height:28px;border-radius:50%;background:var(--gg);color:#0B0B0C;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+.item .qty{position:absolute;top:10px;right:10px;background:var(--gg);color:#0B0B0C;min-width:26px;height:26px;border-radius:13px;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 7px}
+.cart{position:fixed;left:10px;right:10px;bottom:10px;background:#121214;border:1px solid rgba(212,175,55,.4);border-radius:26px;box-shadow:0 -6px 40px rgba(0,0,0,.8);padding:0 18px 18px;max-height:86vh;overflow-y:auto;transform:translateY(calc(100% - 78px));transition:transform .3s ease;z-index:5}
+.cart.open{transform:none}
+.handle{display:flex;justify-content:space-between;align-items:center;height:76px;cursor:pointer;position:relative}
+.handle .bar{position:absolute;left:50%;top:7px;width:38px;height:4px;border-radius:2px;background:var(--line);transform:translateX(-50%)}
+.hl{display:flex;align-items:center;gap:12px;margin-top:6px}
+.bag{width:44px;height:44px;border-radius:14px;background:var(--gg);color:#0B0B0C;display:flex;align-items:center;justify-content:center}
+.bag .ic{width:23px;height:23px}
+.lbl{color:var(--muted);font-size:13px}
+.tot{font-family:var(--serif);font-weight:700;font-size:20px;color:var(--gl)}
+.go{padding:10px 16px;border-radius:999px;background:var(--gg);color:#0B0B0C;font-size:13px;font-weight:800;margin-top:6px}
+.lines{margin:4px 0 12px}
+.line{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed #3A3A40}
+.line .nm{flex:1;font-size:14px;font-weight:600}
+.line .nm small{color:var(--muted);display:block;font-weight:400;margin-top:2px}
+.line>b{color:var(--gl);font-family:var(--serif)}
+.step{display:flex;align-items:center;gap:9px}
+.step button{width:30px;height:30px;border-radius:50%;background:#232327;color:var(--gl);font-size:17px;font-weight:700}
+.empty{color:var(--muted);text-align:center;padding:24px 0;font-size:14px}
+.row{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+.row.big{font-family:var(--serif);font-size:21px;font-weight:700}
+.row.big span:last-child{color:var(--gl)}
+label{font-size:13px;color:var(--muted);display:block;margin:12px 0 6px}
+.money{width:100%;padding:14px 15px;border-radius:16px;border:1.5px solid var(--line);font-size:22px;font-weight:700;outline:none;background:var(--bk);color:var(--gl)}
+.money:focus{border-color:var(--gold)}
+.money::placeholder{color:#555}
+.quick{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.quick button{padding:8px 13px;border-radius:12px;background:#1E1E22;border:1px solid var(--line);color:var(--txt);font-size:13px;font-weight:600}
+.change{margin-top:12px;padding:14px 16px;border-radius:16px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.4);color:var(--gl);display:flex;justify-content:space-between;font-weight:800}
+.change.bad{background:rgba(255,138,117,.1);border-color:rgba(255,138,117,.4);color:var(--danger)}
+.pay{width:100%;margin-top:14px;padding:16px;border-radius:18px;background:var(--gg);color:#0B0B0C;font-size:16px;font-weight:800;box-shadow:0 10px 24px rgba(212,175,55,.25);transition:.2s}
+.pay:disabled{background:#222226;color:#666;box-shadow:none}
+.ghost{width:100%;margin-top:8px;padding:11px;color:var(--muted);font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal.show{display:flex}
+.struk{background:#FBF8EF;color:#16130B;width:100%;max-width:340px;max-height:92vh;overflow-y:auto;border-radius:18px;border-top:4px double #D4AF37;padding:24px 20px;font-family:ui-monospace,"SF Mono","Roboto Mono","Courier New",monospace;font-size:13px;animation:rise .35s ease}
+@keyframes rise{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.lg2{width:72px;height:72px;border-radius:50%;background:#0B0B0C;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #FBF8EF,0 0 0 3.5px #D4AF37}
+.lg2 .lg{width:56px;height:56px}
+.struk h2{text-align:center;font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:.5px}
+.struk .c{text-align:center;color:#7A745F;font-size:12px}
+.paid{display:flex;align-items:center;justify-content:center;gap:6px;color:#8A6A14;font-family:var(--ui);font-weight:700;font-size:13px;margin-top:10px}
+.struk hr{border:0;border-top:1.5px dashed #BDB59B;margin:12px 0}
+.struk .r{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.struk .b{font-weight:700;font-size:15px}
+.acts{display:flex;gap:8px;margin-top:16px;font-family:var(--ui)}
+.acts button{flex:1;padding:13px;border-radius:14px;font-weight:700;font-size:14px}
+.acts .cp{border:1.5px solid #16130B}
+.acts .nw{background:#0B0B0C;color:var(--gl)}
+@media(min-width:900px){
+.layout{grid-template-columns:1fr 370px;align-items:start}
+.grid{grid-template-columns:repeat(3,1fr)}
+.app{padding-bottom:30px}
+.cart{position:sticky;top:16px;left:auto;right:auto;bottom:auto;transform:none;max-height:calc(100vh - 32px);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.handle{cursor:default}.handle .bar,.go{display:none}
+}
+@media print{body *{visibility:hidden}.struk,.struk *{visibility:visible}.struk{position:absolute;left:0;top:0;width:100%;max-width:none}.acts{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gd" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="60" y2="60">
+      <stop offset="0" stop-color="#F6E08C"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#A8842A"/>
+    </linearGradient>
+  </defs>
+  <symbol id="logo" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="none" stroke="url(#gd)" stroke-width="2"/>
+    <circle cx="32" cy="32" r="24" fill="none" stroke="url(#gd)" stroke-width=".8" opacity=".6"/>
+    <path d="M32 9.5l3 3-3 3-3-3z" fill="url(#gd)"/>
+    <g fill="none" stroke="url(#gd)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 20v7a4 4 0 0 0 8 0v-7"/><path d="M26 20v26"/>
+      <path d="M40 20c4 3 5 9 4 15h-4"/><path d="M40 20v26"/>
+    </g>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-all" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v7a2 2 0 0 0 4 0V3"/><path d="M9 3v18"/><path d="M17 21V3c-2 2-3 5-3 8h3"/></symbol>
+  <symbol id="i-drink" viewBox="0 0 24 24"><path d="M6 6h12l-1.5 14h-9z"/><path d="M6.5 11h11"/><path d="M13 6l2-3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<div class="hero"><div class="in">
+  <div class="brand">
+    <svg class="lg"><use href="#logo"/></svg>
+    <div><h1>Warung Senja</h1><small id="tgl"></small></div>
+  </div>
+  <div class="badge" id="nomor"></div>
+</div></div>
+<div class="app">
+  <div class="search"><svg class="ic"><use href="#i-search"/></svg><input id="cari" type="search" placeholder="Cari menu..." autocomplete="off"></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="layout">
+    <div class="grid" id="menu"></div>
+    <aside class="cart" id="cart">
+      <div class="handle" id="handle"><div class="bar"></div>
+        <div class="hl"><div class="bag"><svg class="ic"><use href="#i-bag"/></svg></div><div><div class="lbl" id="jml">Pesanan kosong</div><div class="tot" id="totBar">Rp0</div></div></div>
+        <div class="go" id="toggleLbl">Lihat pesanan</div>
+      </div>
+      <div class="lines" id="lines"></div>
+      <div class="row big"><span>Total</span><span id="total">Rp0</span></div>
+      <label for="bayar">Uang diterima</label>
+      <input class="money" id="bayar" type="tel" inputmode="numeric" placeholder="Rp0" autocomplete="off">
+      <div class="quick" id="quick"></div>
+      <div class="change" id="change" style="display:none"><span id="chLbl">Kembalian</span><span id="chVal"></span></div>
+      <button class="pay" id="payBtn" disabled>Bayar dan cetak struk</button>
+      <button class="ghost" id="clearBtn">Kosongkan pesanan</button>
+    </aside>
+  </div>
+</div>
+<div class="modal" id="modal"><div class="struk" id="struk"></div></div>
+
+<script>
+// ====== DATA MENU (ubah sesuai warungmu) ======
+const MENU = [
+  {id:1,nama:"Nasi Goreng",harga:18000,kat:"Makanan",emo:"🍛"},
+  {id:2,nama:"Mie Ayam",harga:15000,kat:"Makanan",emo:"🍜"},
+  {id:3,nama:"Ayam Geprek",harga:20000,kat:"Makanan",emo:"🍗"},
+  {id:4,nama:"Sate Ayam",harga:22000,kat:"Makanan",emo:"🍢"},
+  {id:5,nama:"Roti Bakar",harga:12000,kat:"Makanan",emo:"🍞"},
+  {id:6,nama:"Kentang Goreng",harga:13000,kat:"Makanan",emo:"🍟"},
+  {id:7,nama:"Es Teh Manis",harga:5000,kat:"Minuman",emo:"🧋"},
+  {id:8,nama:"Kopi Susu",harga:15000,kat:"Minuman",emo:"☕"},
+  {id:9,nama:"Jus Alpukat",harga:16000,kat:"Minuman",emo:"🥑"},
+  {id:10,nama:"Es Jeruk",harga:8000,kat:"Minuman",emo:"🍊"},
+  {id:11,nama:"Air Mineral",harga:4000,kat:"Minuman",emo:"💧"},
+  {id:12,nama:"Teh Hangat",harga:4000,kat:"Minuman",emo:"🍵"}
+];
+const NAMA_TOKO = "Warung Senja";
+const ALAMAT = "Jl. Contoh No. 12";
+const LABEL = {Semua:["i-all","Semua"],Makanan:["i-food","Makanan"],Minuman:["i-drink","Minuman"]};
+
+const $ = id => document.getElementById(id);
+const rp = n => "Rp" + Number(n).toLocaleString("id-ID");
+let cart = {}, kat = "Semua", cari = "", noStruk = 1;
+
+try { noStruk = parseInt(localStorage.getItem("noStruk")) || 1; } catch(e){}
+$("tgl").textContent = new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const pad = n => String(n).padStart(4,"0");
+const setNomor = () => $("nomor").textContent = "Struk #" + pad(noStruk);
+setNomor();
+
+// ====== MENU ======
+function renderTabs(){
+  $("tabs").innerHTML = Object.keys(LABEL).map(k =>
+    `<button class="tab ${k===kat?"on":""}" data-k="${k}"><svg class="ic"><use href="#${LABEL[k][0]}"/></svg>${LABEL[k][1]}</button>`).join("");
+  $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { kat = b.dataset.k; renderTabs(); renderMenu(); });
+}
+function renderMenu(){
+  const list = MENU.filter(m => (kat==="Semua" || m.kat===kat) && m.nama.toLowerCase().includes(cari));
+  $("menu").innerHTML = list.length ? list.map(m =>
+    `<button class="item" data-id="${m.id}">
+      ${cart[m.id] ? `<span class="qty">${cart[m.id]}</span>` : ""}
+      <span class="emo">${m.emo}</span><b>${m.nama}</b>
+      <div class="pw"><span>${rp(m.harga)}</span><i>+</i></div>
+    </button>`).join("") : `<div class="empty" style="grid-column:1/-1">Menu tidak ditemukan</div>`;
+  $("menu").querySelectorAll(".item").forEach(b => b.onclick = () => ubah(+b.dataset.id, 1));
+}
+$("cari").addEventListener("input", e => { cari = e.target.value.toLowerCase().trim(); renderMenu(); });
+
+// ====== KERANJANG ======
+function ubah(id, d){
+  cart[id] = (cart[id]||0) + d;
+  if(cart[id] <= 0) delete cart[id];
+  renderMenu(); renderCart();
+}
+const items = () => Object.keys(cart).map(id => { const m = MENU.find(x => x.id==id); return {...m, qty:cart[id], sub:m.harga*cart[id]}; });
+const total = () => items().reduce((a,b) => a+b.sub, 0);
+const bayar = () => parseInt($("bayar").value.replace(/\D/g,"")) || 0;
+
+function renderCart(){
+  const it = items(), t = total(), n = it.reduce((a,b)=>a+b.qty,0);
+  $("lines").innerHTML = it.length ? it.map(i =>
+    `<div class="line"><div class="nm">${i.nama}<small>${rp(i.harga)} × ${i.qty}</small></div>
+     <div class="step"><button data-id="${i.id}" data-d="-1">−</button><b>${i.qty}</b><button data-id="${i.id}" data-d="1">+</button></div>
+     <b>${rp(i.sub)}</b></div>`).join("") : `<div class="empty">Ketuk menu untuk menambah pesanan</div>`;
+  $("lines").querySelectorAll(".step button").forEach(b => b.onclick = () => ubah(+b.dataset.id, +b.dataset.d));
+  $("total").textContent = $("totBar").textContent = rp(t);
+  $("jml").textContent = n ? n + " item" : "Pesanan kosong";
+  const q = [t, 20000, 50000, 100000].filter((v,i,a) => v>0 && a.indexOf(v)===i);
+  $("quick").innerHTML = q.map((v,i) => `<button data-v="${v}">${i===0&&v===t?"Uang pas":rp(v)}</button>`).join("");
+  $("quick").querySelectorAll("button").forEach(b => b.onclick = () => { $("bayar").value = Number(b.dataset.v).toLocaleString("id-ID"); hitung(); });
+  hitung();
+}
+function hitung(){
+  const t = total(), b = bayar(), ch = $("change");
+  if(!t || !b){ ch.style.display = "none"; $("payBtn").disabled = true; return; }
+  ch.style.display = "flex";
+  const sisa = b - t;
+  ch.classList.toggle("bad", sisa < 0);
+  $("chLbl").textContent = sisa < 0 ? "Uang kurang" : "Kembalian";
+  $("chVal").textContent = rp(Math.abs(sisa));
+  $("payBtn").disabled = sisa < 0;
+}
+$("bayar").addEventListener("input", e => {
+  const v = e.target.value.replace(/\D/g,"");
+  e.target.value = v ? Number(v).toLocaleString("id-ID") : "";
+  hitung();
+});
+$("clearBtn").onclick = () => { cart = {}; $("bayar").value = ""; renderMenu(); renderCart(); };
+$("handle").onclick = () => {
+  if(window.innerWidth >= 900) return;
+  const o = $("cart").classList.toggle("open");
+  $("toggleLbl").textContent = o ? "Tutup" : "Lihat pesanan";
+};
+
+// ====== STRUK ======
+$("payBtn").onclick = () => {
+  const it = items(), t = total(), b = bayar(), now = new Date();
+  $("struk").innerHTML = `
+    <div class="lg2"><svg class="lg"><use href="#logo"/></svg></div>
+    <h2>${NAMA_TOKO}</h2><div class="c">${ALAMAT}</div>
+    <div class="paid"><svg class="ic"><use href="#i-check"/></svg>Pembayaran berhasil</div><hr>
+    <div class="r"><span>No</span><span>#${pad(noStruk)}</span></div>
+    <div class="r"><span>Tanggal</span><span>${now.toLocaleDateString("id-ID")} ${now.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})}</span></div><hr>
+    ${it.map(i => `<div>${i.nama}</div><div class="r"><span>${i.qty} × ${rp(i.harga)}</span><span>${rp(i.sub)}</span></div>`).join("")}
+    <hr>
+    <div class="r b"><span>Total</span><span>${rp(t)}</span></div>
+    <div class="r"><span>Tunai</span><span>${rp(b)}</span></div>
+    <div class="r"><span>Kembali</span><span>${rp(b-t)}</span></div><hr>
+    <div class="c">Terima kasih, selamat menikmati!</div>
+    <div class="acts"><button class="cp" id="prBtn">Cetak</button><button class="nw" id="nwBtn">Pesanan baru</button></div>`;
+  $("modal").classList.add("show");
+  $("prBtn").onclick = () => window.print();
+  $("nwBtn").onclick = () => {
+    $("modal").classList.remove("show");
+    noStruk++; try { localStorage.setItem("noStruk", noStruk); } catch(e){}
+    setNomor(); cart = {}; $("bayar").value = ""; renderMenu(); renderCart();
+    $("cart").classList.remove("open"); $("toggleLbl").textContent = "Lihat pesanan";
+  };
+};
+
+renderTabs(); renderMenu(); renderCart();
+</script>
+</body>
+</html>
